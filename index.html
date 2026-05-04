@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Privacy Policy — Popup Alarm</title>
+  <meta name="description" content="Privacy policy for the Popup Alarm browser extension." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --ink: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --border: #e2e8f0;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 2rem 1rem 4rem;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 2.25rem;
+    }
+    h1 { margin-top: 0; font-size: 1.75rem; }
+    h2 { margin-top: 2rem; font-size: 1.2rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    p, li { color: var(--ink); }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    code {
+      background: rgba(127,127,127,0.15);
+      padding: 0.1em 0.4em;
+      border-radius: 4px;
+      font: 0.92em ui-monospace, "Cascadia Mono", Menlo, monospace;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    a { color: var(--accent); }
+    footer { max-width: 760px; margin: 1rem auto 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — Popup Alarm</h1>
+    <p class="muted"><strong>Last updated:</strong> May 2026</p>
+
+    <h2>What this extension collects by default</h2>
+    <p><strong>Nothing.</strong> Popup Alarm runs entirely on your device. It does not transmit
+    browsing history, page content, URLs, or any personal data to any server in its default
+    configuration. There is no analytics SDK, no telemetry endpoint, and no third-party tracking.</p>
+
+    <h2>Where data is stored</h2>
+    <ul>
+      <li><code>chrome.storage.sync</code> — your settings (alarm sound, volume, snooze duration,
+        quiet hours, per-site rules, watcher definitions). Synced by your browser across your own
+        signed-in devices only.</li>
+      <li><code>chrome.storage.local</code> — per-device counters (firing statistics, learned popup
+        patterns, daily-fire gates). Never leaves the device.</li>
+    </ul>
+    <p>You can clear all stored data at any time from the extension's options page
+      (<em>Backup &amp; data → Reset</em>) or by uninstalling the extension.</p>
+
+    <h2>Permissions explained</h2>
+    <table>
+      <thead><tr><th>Permission</th><th>Why it's needed</th></tr></thead>
+      <tbody>
+        <tr><td><code>storage</code></td><td>Save your settings, watchers, and local statistics.</td></tr>
+        <tr><td><code>alarms</code></td><td>Schedule periodic re-scans for element watchers and drive snooze / quiet-hours timers across service-worker restarts.</td></tr>
+        <tr><td><code>notifications</code></td><td>Show the system notification that accompanies the audible alarm, with Stop / Snooze action buttons.</td></tr>
+        <tr><td><code>offscreen</code></td><td>Play the alarm sound and optional text-to-speech in a dedicated offscreen document (required by Chrome MV3 — service workers cannot play audio).</td></tr>
+        <tr><td><code>contextMenus</code></td><td>Add right-click menu items so you can create text or element watchers from the page without opening the options page.</td></tr>
+        <tr><td><code>idle</code></td><td>Detect when the OS is idle/locked so the alarm keeps ringing for away-from-keyboard users and quiet-hours logic works correctly.</td></tr>
+        <tr><td><code>tabs</code></td><td>Attach a tab id to each notification (so the Stop button stops the right tab), focus the originating tab on click, and enumerate tabs for the "stop all alarms" shortcut. Reads tab id, URL, and title only — never page content.</td></tr>
+        <tr><td><code>activeTab</code></td><td>Used when you click toolbar buttons such as "Test on this tab" or "Snooze this site" — one-shot, user-initiated.</td></tr>
+        <tr><td><code>scripting</code></td><td>Inject the lightweight detector script into newly opened tabs and dynamic same-origin iframes that match your watch rules.</td></tr>
+        <tr><td><code>&lt;all_urls&gt;</code> host</td><td>Detect popups, banners, and modals on whichever site you visit. Pages are read in-process; nothing is transmitted off the device. You can disable detection per-site under <em>Sites &amp; privacy → site rules</em>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Remote code</h2>
+    <p>The extension does <strong>not</strong> load or execute any remote code. All JavaScript is
+      bundled with the extension at build time. Optional user-imported "rule packs" contain only
+      JSON data (CSS selectors and text strings), which is parsed — not executed.</p>
+
+    <h2>Third parties</h2>
+    <p>None. Popup Alarm does not share, sell, or transfer any data to third parties.</p>
+
+    <h2>Children's privacy</h2>
+    <p>Popup Alarm does not knowingly collect data from anyone, including children under 13.
+      Because no data is transmitted off the device, no such collection occurs.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If the policy changes, the <em>Last updated</em> date above will be revised and the new
+      version will be published at the same URL. Material changes will also be noted in the
+      extension's <code>CHANGELOG.md</code>.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or concerns: open an issue at
+      <a href="https://github.com/erikim-dev/pop-up-Alarm/issues">https://github.com/erikim-dev/pop-up-Alarm/issues</a>.</p>
+  </main>
+  <footer>Popup Alarm · open source · <a href="https://github.com/erikim-dev/pop-up-Alarm">github.com/erikim-dev/pop-up-Alarm</a></footer>
+</body>
+</html>
